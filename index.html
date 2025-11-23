@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Profile Section -->
+    <div class="card profile-card">
+      <h2><i class="ri-user-line"></i> Profile</h2>
+
+      <div class="profile-top">
+        <div class="avatar-wrapper">
+          <img id="avatarPreview" alt="Avatar">
+        </div>
+        <div class="profile-info">
+          <p>Username: <span id="username">Guest</span></p>
+          <p>XP: <span id="xpPoints">0</span> • Level: <span id="level">1</span></p>
+        </div>
+      </div>
+
+      <input type="text" id="usernameInput" placeholder="Enter new username">
+
+      <div class="profile-actions">
+        <button id="saveProfileBtn">Save Profile</button>
+
+        <label class="avatar-upload">
+          <i class="ri-image-add-line"></i> Upload Avatar
+          <input type="file" id="avatarInput" accept="image/*">
+        </label>
+      </div>
+
+      <!-- Language Selection (Added in Profile Bottom) -->
+      <div class="profile-lang">
+        <label><i class="ri-translate-2"></i> Preferred Language</label>
+        <select id="profileLanguage">
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+          <option value="odia">Odia</option>
+          <option value="tamil">Tamil</option>
+          <option value="telugu">Telugu</option>
+          <option value="bengali">Bengali</option>
+        </select>
+      </div>
+
+    </div>
+
+    <h1>Typing Speed Test</h1>
+
+    <!-- Controls Section -->
+    <div class="card controls-card">
+      <div class="controls-row">
+
+        <div class="control-group">
+          <label><i class="ri-bar-chart-2-line"></i> Difficulty</label>
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label><i class="ri-palette-line"></i> Theme</label>
+          <select id="themeSelect">
+            <option value="default">Default</option>
+            <option value="dark">Dark</option>
+            <option value="neon">Neon</option>
+            <option value="minimal">Minimal</option>
+            <option value="gaming">Gaming</option>
+          </select>
+        </div>
+
+        <div class="control-group toggle-group">
+          <label class="switch-label">
+            <input type="checkbox" id="soundToggle" checked>
+            <span class="slider"></span>
+          </label>
+          <span class="toggle-text"><i class="ri-volume-up-line"></i> Typing Sound</span>
+        </div>
+
+        <!-- Removed Word Practice Toggle -->
+
+        <div class="control-group">
+          <label><i class="ri-gamepad-line"></i> Mode</label>
+          <select id="modeSelect">
+            <option value="normal">Normal</option>
+            <option value="story">Story Mode</option>
+            <option value="zen">Zen Mode</option>
+            <option value="competitive">Competitive</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label><i class="ri-translate-2"></i> Test Language</label>
+          <select id="languageSelect">
+            <option value="english">English</option>
+            <option value="hindi">Hindi</option>
+            <option value="odia">Odia</option>
+            <option value="tamil">Tamil</option>
+            <option value="telugu">Telugu</option>
+            <option value="bengali">Bengali</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Typing Test Section -->
+    <div class="card">
+      <p id="sampleText">Click "Start Test" to begin</p>
+      <textarea id="userInput" placeholder="Start typing here..." disabled></textarea>
+      
+      <div class="progress-container">
+        <div id="progressBar"></div>
+      </div>
+      
+      <div class="buttons">
+        <button id="startBtn">Start Test</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+
+      <div id="results">
+        <p><i class="ri-time-line"></i> Time: <span id="time">0</span> s</p>
+        <p><i class="ri-check-line"></i> Accuracy: <span id="accuracy">0</span>%</p>
+        <p id="accuracyStatusText">Accuracy status: -</p>
+      </div>
+
+      <p id="modeInfo" class="mode-info">Mode: Normal • Language: English</p>
+    </div>
+
+    <!-- Custom Practice -->
+    <div class="card practice-card">
+      <h2><i class="ri-edit-2-line"></i> Practice Custom Text</h2>
+      <textarea id="customTextInput" placeholder="Enter your own practice text here..."></textarea>
+      <button id="useCustomTextBtn">Use Custom Text</button>
+    </div>
+
+    <!-- Rewards -->
+    <div class="card rewards-card">
+      <h2><i class="ri-gift-line"></i> Rewards & <i class="ri-fire-line"></i> Streak</h2>
+      <p>Daily Check-In: <span id="dailyReward">Not Collected</span></p>
+      <p>Streak: <span id="streakCount">0</span> days</p>
+      <p>Latest Reward: <span id="latestReward">None</span></p>
+      <button id="claimRewardBtn">Claim Daily Reward</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="card stats-card">
+      <h2><i class="ri-bar-chart-line"></i> Stats</h2>
+      <ul id="statsList">
+        <li>No stats yet. Complete a test!</li>
+      </ul>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="card leaderboard-card">
+      <h2><i class="ri-trophy-line"></i> Leaderboard</h2>
+      <ul id="leaderboardList">
+        <li>No scores yet. Complete a test!</li>
+      </ul>
+    </div>
+
+    <!-- Challenges -->
+    <div class="card challenges-card">
+      <h2><i class="ri-target-line"></i> Weekly Challenges</h2>
+      <ul id="challengesList">
+        <li>Loading challenges...</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div id="countdownOverlay" class="hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>

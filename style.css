@@ -1,0 +1,436 @@
+/* ---------------- GLOBAL ---------------- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4 60%, #fbc2eb);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+* {
+  transition: 0.25s ease;
+}
+
+.container {
+  width: 95%;
+  max-width: 900px;
+}
+
+/* ---------------- HEADINGS ---------------- */
+h1, h2 {
+  color: white;
+  text-align: center;
+  margin-bottom: 15px;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  letter-spacing: 1px;
+}
+
+h1 {
+  animation: glow 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 8px rgba(255,255,255,0.6); }
+  100% { text-shadow: 0 0 18px rgba(255,255,255,1); }
+}
+
+/* ---------------- CARDS (Glass) ---------------- */
+.card {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(15px) saturate(150%);
+  -webkit-backdrop-filter: blur(15px) saturate(150%);
+  padding: 22px;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+  margin-top: 22px;
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+}
+
+/* Profile highlight strip */
+.profile-card {
+  border-left: 6px solid #ff4f87;
+}
+
+/* ---------------- PROFILE ---------------- */
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.avatar-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,0.8);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+#avatarPreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-info p {
+  margin: 4px 0;
+}
+
+.profile-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#usernameInput {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.8);
+}
+
+#usernameInput:focus {
+  border-color: #ff4f87;
+  box-shadow: 0 0 10px rgba(255,78,135,0.5);
+}
+
+.avatar-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255,255,255,0.8);
+  cursor: pointer;
+  font-size: 14px;
+  background: rgba(255,255,255,0.4);
+}
+
+.avatar-upload input {
+  display: none;
+}
+
+/* NEW — Profile Language */
+.profile-lang {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-lang label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+}
+
+.profile-lang select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* ---------------- TEXT AREA ---------------- */
+#sampleText, textarea {
+  width: 100%;
+  height: 150px;
+  padding: 15px;
+  border-radius: 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+  border: 2px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.7);
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+#sampleText {
+  background: rgba(255,255,255,0.8);
+  font-weight: 500;
+  user-select: none;
+  overflow-y: auto;
+}
+
+textarea {
+  resize: none;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #ff4f87;
+  box-shadow: 0 0 12px rgba(255, 78, 135, 0.6);
+  background: rgba(255,255,255,0.95);
+}
+
+/* ---------------- BUTTONS ---------------- */
+button {
+  padding: 12px 22px;
+  font-size: 15px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff4f87, #ff7eb3);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(255,78,135,0.4);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255,78,135,0.5);
+  background: linear-gradient(135deg, #ff7eb3, #ff4f87);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------------- PROGRESS BAR ---------------- */
+.progress-container {
+  width: 100%;
+  background: rgba(255,255,255,0.4);
+  height: 12px;
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff4f87, #ff7eb3, #ff9be2);
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(255,78,135,0.7);
+  transition: width 0.25s ease-out;
+}
+
+/* ---------------- RESULTS ---------------- */
+#results {
+  margin-top: 20px;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#results p {
+  background: rgba(255,255,255,0.8);
+  padding: 10px 15px;
+  border-radius: 12px;
+  min-width: 110px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#accuracyStatusText {
+  min-width: 160px;
+}
+
+.accuracy-good { color: #2ecc71; }
+.accuracy-ok { color: #f1c40f; }
+.accuracy-bad { color: #e74c3c; }
+
+/* ---------------- CONTROLS ---------------- */
+.controls-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.control-group select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.toggle-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.switch-label {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch-label input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #ccc;
+  border-radius: 24px;
+  transition: 0.3s;
+}
+
+.slider::before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.switch-label input:checked + .slider {
+  background-color: #ff4f87;
+}
+
+.switch-label input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* ---------------- THEMES ---------------- */
+body.theme-dark {
+  background: #111;
+  color: #eee;
+}
+
+body.theme-dark .card {
+  background: rgba(20,20,20,0.85);
+  border-color: #333;
+}
+
+body.theme-dark #sampleText,
+body.theme-dark textarea {
+  background: rgba(40,40,40,0.8);
+  color: #fff;
+}
+
+body.theme-dark #results p {
+  background: rgba(40,40,40,0.9);
+}
+
+/* Neon */
+body.theme-neon .card {
+  border-color: rgba(0,255,240,0.6);
+}
+body.theme-neon #progressBar {
+  background: linear-gradient(90deg, #00fff0, #ff00ff);
+}
+
+/* Minimal */
+body.theme-minimal {
+  background: #f4f4f4;
+}
+body.theme-minimal .card {
+  background: white;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* Gaming */
+body.theme-gaming {
+  background: radial-gradient(circle at top, #0f172a 0%, #020617 60%);
+}
+body.theme-gaming .card {
+  background: rgba(15,23,42,0.9);
+  border-color: #22c55e;
+}
+
+/* ---------------- FADE-IN ---------------- */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- COUNTDOWN ---------------- */
+#countdownOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4rem;
+  font-weight: 700;
+  color: white;
+  z-index: 999;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+#countdownOverlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 600px) {
+  .controls-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #results {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #results p {
+    width: 100%;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .profile-top {
+    flex-direction: row;
+  }
+}
